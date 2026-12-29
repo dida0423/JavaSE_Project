@@ -19,13 +19,12 @@ public class Account {
 		this.acctId = acctId;
 		this.balance = balance;
 		
-		showAccount();
+		System.out.println(this);
 	}
 	
-	public void showAccount() {
-		System.out.println("고객번호 : "+ account.getCustId());
-		System.out.println("계좌번호 : "+ account.getAcctId());
-		System.out.println("잔액       : "+ account.getBalance());
+	@Override
+	public String toString() { // Overrides method of parent class
+		return "고객번호 : "+ this.getCustId()+"\n계좌번호 : "+ this.getAcctId()+"\n잔액       : "+ this.getBalance();
 	}
 
 	// getter, setter method
