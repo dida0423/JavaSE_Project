@@ -24,4 +24,12 @@ public class Account {
 	public int getBalance() {
 		return balance;
 	}
+	
+	// 입금 출금
+	public void deposit(int amount) {
+		this.balance += amount;
+	}
+	public void withdraw(int amount) {
+		this.balance -= amount;
+	}
 }
