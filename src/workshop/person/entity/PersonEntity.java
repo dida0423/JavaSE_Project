@@ -1,0 +1,71 @@
+package workshop.person.entity;
+
+public class PersonEntity {
+	private String name, ssn, address, phone;
+	private char gender;
+	
+	public PersonEntity() {
+		// TODO Auto-generated constructor stub
+	}
+	
+	
+
+	public PersonEntity(String name, String ssn, String address, String phone) {
+		this.name = name;
+//		this.ssn = ssn;
+		setSsn(ssn);
+		this.address = address;
+		this.phone = phone;
+	}
+
+
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getSsn() {
+		return ssn;
+	}
+
+	public void setSsn(String ssn) {
+		this.ssn = ssn;
+		
+		char genderVal = ssn.charAt(6);
+		if (genderVal == '1' || genderVal == '3') {
+			setGender('남');
+		} else setGender('여');
+	}
+
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
+
+	public String getPhone() {
+		return phone;
+	}
+
+	public void setPhone(String phone) {
+		this.phone = phone;
+	}
+
+	public char getGender() {
+		return gender;
+	}
+
+	public void setGender(char gender) {
+		this.gender = gender;
+	}
+	
+	
+	
+	
+}

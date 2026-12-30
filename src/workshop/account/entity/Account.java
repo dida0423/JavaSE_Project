@@ -1,5 +1,7 @@
 package workshop.account.entity;
 
+import workshop.account.exception.InsufficientBalanceException;
+
 public class Account {
 	// 고객 번호
 	private String custId;
@@ -53,7 +55,9 @@ public class Account {
 		this.balance += amount;
 	}
 
-	public void withdraw(int amount) {
+	public void withdraw(int amount) throws InsufficientBalanceException {
+		if (amount > this.balance) throw new InsufficientBalanceException(
+				"잔액이 부족합니다. 현재 잔액은 : ", this.balance);
 		this.balance -= amount;
 	}
 }
